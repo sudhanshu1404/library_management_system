@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <table class="table table-bordered">
+        <tr>
+            <th>Chart</th>
+            <th>Transactions</th>
+            <th>Home</th>
+            <th colspan="2"></th>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('books.list_books') }}">Is book available?</a></td>
+            <td></td>
+            <td></td>
+            <td colspan="2" rowspan="4">
+                <div class="p-2">
+                    <strong>Note:</strong> If logged in as Admin - home will take to Admin Home Page<br>
+                    If logged in as user - home will take to User Home Page
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('books.list_books') }}">Issue book?</a></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('user.dashboard') }}">Return book?</a></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td><a href="{{ url_for('admin.dashboard') }}">Pay Fine?</a></td>
+            <td><a href="{{ url_for('reports.reports') }}">Transactions</a></td>
+            <td><a href="{{ url_for('auth.logout') }}" class="text-danger">Log Out</a></td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

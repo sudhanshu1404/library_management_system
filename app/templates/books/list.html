@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h2>Books</h2>
+	<form class="d-flex" method="get">
+		<input class="form-control me-2" type="search" placeholder="Search by title, author, category" name="q" value="{{ q }}">
+		<button class="btn btn-outline-primary" type="submit">Search</button>
+	</form>
+</div>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>Title</th>
+			<th>Author</th>
+			<th>Category</th>
+			<th>ISBN</th>
+			<th>Available</th>
+			<th></th>
+			{% if current_user.is_authenticated and current_user.is_admin() %}
+				<th></th>
+				<th></th>
+			{% endif %}
+		</tr>
+	</thead>
+	<tbody>
+		{% for book in books %}
+		<tr>
+			<td>{{ book.title }}</td>
+			<td>{{ book.author }}</td>
+			<td>{{ book.category or '-' }}</td>
+			<td>{{ book.isbn }}</td>
+			<td>{{ book.available_copies }} / {{ book.total_copies }}</td>
+			<td>
+				{% if current_user.is_authenticated and not current_user.is_admin() and book.available_copies > 0 %}
+					<a class="btn btn-sm btn-primary" href="{{ url_for('root_actions.borrow_redirect', book_id=book.id) }}">Borrow</a>
+				{% elif current_user.is_authenticated and not current_user.is_admin() %}
+					<span class="badge bg-secondary">Unavailable</span>
+				{% endif %}
+			</td>
+			{% if current_user.is_authenticated and current_user.is_admin() %}
+				<td><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('books.edit_book', book_id=book.id) }}">Edit</a></td>
+				<td>
+					<form method="post" action="{{ url_for('books.delete_book', book_id=book.id) }}" onsubmit="return confirm('Delete this book?');">
+						<button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+					</form>
+				</td>
+			{% endif %}
+		</tr>
+		{% else %}
+		<tr><td colspan="8" class="text-center text-muted">No books found</td></tr>
+		{% endfor %}
+	</tbody>
+</table>
+{% endblock %}

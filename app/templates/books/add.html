@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Book</h2>
+<form method="post">
+	{{ form.hidden_tag() }}
+	<div class="row g-3">
+		<div class="col-md-6">
+			{{ form.title.label(class='form-label') }}
+			{{ form.title(class='form-control') }}
+		</div>
+		<div class="col-md-6">
+			{{ form.author.label(class='form-label') }}
+			{{ form.author(class='form-control') }}
+		</div>
+		<div class="col-md-6">
+			{{ form.category.label(class='form-label') }}
+			{{ form.category(class='form-control') }}
+		</div>
+		<div class="col-md-3">
+			{{ form.isbn.label(class='form-label') }}
+			{{ form.isbn(class='form-control') }}
+		</div>
+		<div class="col-md-3">
+			{{ form.total_copies.label(class='form-label') }}
+			{{ form.total_copies(class='form-control') }}
+		</div>
+	</div>
+	<div class="mt-3">
+		{{ form.submit(class='btn btn-primary') }}
+	</div>
+</form>
+{% endblock %}

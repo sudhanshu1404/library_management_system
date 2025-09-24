@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Loans</h2>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>Book</th>
+			<th>Issued</th>
+			<th>Due</th>
+			<th>Status</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for loan in loans %}
+		<tr>
+			<td>{{ loan.book.title }}</td>
+			<td>{{ loan.issued_at|datefmt }}</td>
+			<td>{{ loan.due_at|datefmt }}</td>
+			<td>{% if loan.returned_at %}<span class="badge bg-success">Returned</span>{% elif loan.due_at < (now() if false else loan.due_at) %}<span class="badge bg-danger">Overdue</span>{% else %}<span class="badge bg-warning text-dark">Issued</span>{% endif %}</td>
+			<td>
+				{% if not loan.returned_at %}
+					<a class="btn btn-sm btn-outline-primary" href="{{ url_for('root_actions.return_redirect', loan_id=loan.id) }}">Return</a>
+				{% endif %}
+			</td>
+		</tr>
+		{% else %}
+		<tr><td colspan="5" class="text-center text-muted">No active loans</td></tr>
+		{% endfor %}
+	</tbody>
+</table>
+<a class="btn btn-secondary" href="{{ url_for('books.list_books') }}">Browse Books</a>
+{% endblock %}

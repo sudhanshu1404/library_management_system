@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Reports</h2>
+<div class="mb-3">
+	<div class="card">
+		<div class="card-body">
+			<strong>Overdue Loans:</strong> {{ metrics.overdue_count }}
+		</div>
+	</div>
+</div>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Book</th>
+			<th>User</th>
+			<th>Issued</th>
+			<th>Due</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for l in overdue %}
+		<tr>
+			<td>{{ l.id }}</td>
+			<td>{{ l.book.title }}</td>
+			<td>{{ l.user.name }}</td>
+			<td>{{ l.issued_at|datefmt }}</td>
+			<td>{{ l.due_at|datefmt }}</td>
+		</tr>
+		{% else %}
+		<tr><td colspan="5" class="text-center text-muted">No overdue loans 🎉</td></tr>
+		{% endfor %}
+	</tbody>
+</table>
+{% endblock %}
